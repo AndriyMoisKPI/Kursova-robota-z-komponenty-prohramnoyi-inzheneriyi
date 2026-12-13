@@ -1,4 +1,4 @@
-# Енергоспектр (Enerhospektr) · KR_0.3.1 / 1.2.1
+# Енергоспектр (Enerhospektr)
 
 Подієво-орієнтована система моніторингу аварійних станів енергетичного обладнання. Node.js, PostgreSQL (Supabase), HTML/CSS/JavaScript, REST API та SSE.
 
