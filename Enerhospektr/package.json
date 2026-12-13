@@ -1,0 +1,23 @@
+{
+  "name": "enerhospektr",
+  "version": "1.2.1",
+  "private": true,
+  "type": "commonjs",
+  "description": "Подієво-орієнтована система моніторингу аварійних станів енергетичного обладнання",
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "scripts": {
+    "start": "node --env-file-if-exists=.env server.js",
+    "dev": "node --env-file-if-exists=.env --watch server.js",
+    "test": "node --test tests/*.test.js",
+    "sensor": "node --env-file-if-exists=.env scripts/sensor-client.js",
+    "smoke:latency": "node --env-file-if-exists=.env scripts/latency-smoke.js",
+    "test:postgres": "node --env-file-if-exists=.env scripts/test-postgres.js",
+    "db:count": "node --env-file-if-exists=.env scripts/db-count.js",
+    "test:availability": "node --env-file-if-exists=.env scripts/availability.js"
+  },
+  "dependencies": {
+    "pg": "^8.13.1"
+  }
+}

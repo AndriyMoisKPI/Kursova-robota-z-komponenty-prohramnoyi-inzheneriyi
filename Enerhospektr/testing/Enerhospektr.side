@@ -1,0 +1,1026 @@
+{
+  "id": "7d2b15d3-0e09-4f5f-99f8-5b875f54ae7d",
+  "version": "2.0",
+  "name": "Enerhospektr UI",
+  "url": "http://127.0.0.1:3000",
+  "tests": [
+    {
+      "id": "ccee172f-83f6-4392-ae84-1e0d52a107df",
+      "name": "Аналітик: перелік обладнання, звіт, обмеження доступу",
+      "commands": [
+        {
+          "id": "7faab8d2-3866-4179-b52f-55b93f12f8a3",
+          "comment": "",
+          "command": "open",
+          "target": "/",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "a998f354-6a12-401d-ae24-ddcf64241d6d",
+          "comment": "",
+          "command": "waitForElementVisible",
+          "target": "id=login-name",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "4827d250-79e2-4c18-8557-b4c4d08a1a6f",
+          "comment": "",
+          "command": "type",
+          "target": "id=login-name",
+          "targets": [],
+          "value": "analyst"
+        },
+        {
+          "id": "45a587b4-c291-45d1-9226-b9287f35a8ee",
+          "comment": "",
+          "command": "type",
+          "target": "id=login-password",
+          "targets": [],
+          "value": "Analyst123!"
+        },
+        {
+          "id": "a13b60e5-6ba9-43ff-808d-96866a2af5a2",
+          "comment": "",
+          "command": "click",
+          "target": "css=#login-form button",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "812d0e86-c21a-415c-aa7c-ce0add123871",
+          "comment": "",
+          "command": "waitForElementVisible",
+          "target": "id=app-screen",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "b06ebca2-7990-4f94-af38-d8443cf79ce8",
+          "comment": "",
+          "command": "waitForElementVisible",
+          "target": "id=user-tag",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "84357161-9a1a-4859-a51e-5d31bc1d5282",
+          "comment": "",
+          "command": "assertText",
+          "target": "id=user-tag",
+          "targets": [],
+          "value": "Аналітик"
+        },
+        {
+          "id": "5c48ed72-3764-451d-896b-8c197cdbe44c",
+          "comment": "",
+          "command": "click",
+          "target": "css=#nav [data-go=\"equipment\"]",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "e72bc7ab-3c34-4d6c-8f88-4f9c7346aaa0",
+          "comment": "",
+          "command": "waitForElementVisible",
+          "target": "css=#equipment-body tr",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "5545af68-f1a4-41f0-9096-e242683a076d",
+          "comment": "",
+          "command": "type",
+          "target": "id=equipment-query",
+          "targets": [],
+          "value": "EQ-001"
+        },
+        {
+          "id": "8a33b51a-5c6c-4765-9a48-0ca56cdd5297",
+          "comment": "",
+          "command": "waitForElementVisible",
+          "target": "css=#equipment-body [data-open-device=\"EQ-001\"]",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "74b4d056-9c87-4c83-87b8-5e82acdbf7ee",
+          "comment": "",
+          "command": "click",
+          "target": "css=#equipment-body [data-open-device=\"EQ-001\"]",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "492c14ac-ab3d-4b28-a0d7-511998150c74",
+          "comment": "",
+          "command": "waitForElementVisible",
+          "target": "id=device-passport",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "baec2ea7-0469-415d-9491-bd0349b6f94e",
+          "comment": "",
+          "command": "click",
+          "target": "id=detail-telemetry-tab",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "c0dbf4ea-557a-45b0-8fd9-93fabd4f4dc9",
+          "comment": "",
+          "command": "waitForElementVisible",
+          "target": "css=#detail-chart svg",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "64fd2f4c-f08b-4847-b650-586fc4a9377a",
+          "comment": "",
+          "command": "click",
+          "target": "css=#nav [data-go=\"analytics\"]",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "dcbf83bb-3177-46e2-ad02-0aa4724b0fb2",
+          "comment": "",
+          "command": "waitForElementVisible",
+          "target": "id=report-total",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "1682d397-84ca-420b-9cb9-403f22c83b90",
+          "comment": "",
+          "command": "assertElementNotPresent",
+          "target": "css=#nav [data-go=\"simulator\"]:not(.hidden)",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "d92a40c8-4b45-416c-b7d1-bb5b4631bc7f",
+          "comment": "",
+          "command": "click",
+          "target": "css=#nav [data-go=\"settings\"]",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "3c2c7c63-1886-43eb-9474-6fbc9a927731",
+          "comment": "",
+          "command": "waitForElementVisible",
+          "target": "id=settings-email",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "8757493e-fd85-4af6-8966-51b53a5ab5c4",
+          "comment": "",
+          "command": "click",
+          "target": "id=logout-btn",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "5b48c5b6-8bfd-4322-bfe1-f9b0cfd3fdc0",
+          "comment": "",
+          "command": "waitForElementVisible",
+          "target": "id=login-screen",
+          "targets": [],
+          "value": "10000"
+        }
+      ]
+    },
+    {
+      "id": "31b5a771-14b8-407d-8cf4-64c1c62fc769",
+      "name": "Оператор: параметри та доступ до ліквідації аварій",
+      "commands": [
+        {
+          "id": "da6966e4-6bb6-4150-8076-472055613ad6",
+          "comment": "",
+          "command": "open",
+          "target": "/",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "f43d5372-0477-4e53-8a1a-884160545090",
+          "comment": "",
+          "command": "waitForElementVisible",
+          "target": "id=login-name",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "2f2307ae-1505-4497-bd1c-126ad34736d8",
+          "comment": "",
+          "command": "type",
+          "target": "id=login-name",
+          "targets": [],
+          "value": "operator"
+        },
+        {
+          "id": "d93c0ebe-c903-4175-88fe-baa980c1af79",
+          "comment": "",
+          "command": "type",
+          "target": "id=login-password",
+          "targets": [],
+          "value": "Operator123!"
+        },
+        {
+          "id": "2a56c306-2558-4094-b3cb-3cbe0d8bfdf3",
+          "comment": "",
+          "command": "click",
+          "target": "css=#login-form button",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "9b9dd305-a4f8-4d4b-ad03-a5d5f5b885f5",
+          "comment": "",
+          "command": "waitForElementVisible",
+          "target": "id=app-screen",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "7fe5770a-4d82-4f53-808c-348662975440",
+          "comment": "",
+          "command": "waitForElementVisible",
+          "target": "id=user-tag",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "9b381826-79c0-4108-aa8d-b272291a39b5",
+          "comment": "",
+          "command": "assertText",
+          "target": "id=user-tag",
+          "targets": [],
+          "value": "Оператор"
+        },
+        {
+          "id": "1702c63d-420d-4595-825a-5aac24dabc96",
+          "comment": "",
+          "command": "click",
+          "target": "css=#nav [data-go=\"rules\"]",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "e9d117b9-ca1b-417c-983e-b56f32e0ad64",
+          "comment": "",
+          "command": "waitForElementVisible",
+          "target": "css=#rule-device option[value=\"EQ-001\"]",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "1b50718c-348e-4dc8-b099-85a210a3816f",
+          "comment": "",
+          "command": "select",
+          "target": "id=rule-device",
+          "targets": [],
+          "value": "value=EQ-001"
+        },
+        {
+          "id": "10302712-3df6-43bf-a811-534e9f1f8c43",
+          "comment": "",
+          "command": "waitForElementVisible",
+          "target": "css=#rule-metric option[value=\"temperature\"]",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "0e9c2f2f-8628-4f56-b6ea-8d22aa0285b9",
+          "comment": "",
+          "command": "select",
+          "target": "id=rule-metric",
+          "targets": [],
+          "value": "value=temperature"
+        },
+        {
+          "id": "49a02e24-4349-4e06-a7d5-63d706147f14",
+          "comment": "",
+          "command": "select",
+          "target": "id=rule-compare",
+          "targets": [],
+          "value": "value=gt"
+        },
+        {
+          "id": "f072bfa5-b71d-4518-8025-5a433baaf882",
+          "comment": "",
+          "command": "type",
+          "target": "id=rule-warning",
+          "targets": [],
+          "value": "75"
+        },
+        {
+          "id": "01b639d8-735f-4f03-bfd3-c7eb5745a61d",
+          "comment": "",
+          "command": "type",
+          "target": "id=rule-emergency",
+          "targets": [],
+          "value": "90"
+        },
+        {
+          "id": "866e0a20-cb12-4d8f-93d0-8e0fade628ca",
+          "comment": "",
+          "command": "check",
+          "target": "id=rule-enabled",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "43189889-df21-43f6-a5f6-89434c0938e3",
+          "comment": "",
+          "command": "click",
+          "target": "css=#rule-form button[type=\"submit\"]",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "2f05f166-fe2e-4da9-87ca-92281357f93f",
+          "comment": "",
+          "command": "waitForElementVisible",
+          "target": "css=#toast-zone .toast.success",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "0bd3c7c2-cb41-4f6d-8c9a-c659c58315f5",
+          "comment": "",
+          "command": "click",
+          "target": "css=#nav [data-go=\"add-equipment\"]",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "fccc5750-942a-4c91-b91e-c6a95b78ff56",
+          "comment": "",
+          "command": "waitForElementVisible",
+          "target": "id=passport-fields",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "54e1ae70-8b6b-4a3a-ab40-580fef6b7812",
+          "comment": "",
+          "command": "click",
+          "target": "css=#nav [data-go=\"incidents\"]",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "1fb3394b-198a-4bdd-a6c6-15dffcaf90fe",
+          "comment": "",
+          "command": "waitForElementVisible",
+          "target": "id=incident-filter",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "e5f4c51c-36fd-4ae6-95f3-75b9d71928cd",
+          "comment": "",
+          "command": "assertElementNotPresent",
+          "target": "css=#nav [data-go=\"users\"]:not(.hidden)",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "92fac930-c410-4258-b603-21a506a38ad7",
+          "comment": "",
+          "command": "click",
+          "target": "id=logout-btn",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "33b0e35f-4e4d-486f-bbf8-26f10ed46939",
+          "comment": "",
+          "command": "waitForElementVisible",
+          "target": "id=login-screen",
+          "targets": [],
+          "value": "10000"
+        }
+      ]
+    },
+    {
+      "id": "d7151984-2708-4289-b7a0-4b89738b6300",
+      "name": "Програміст: сценарій аварії та відновлення",
+      "commands": [
+        {
+          "id": "41d51602-3f04-4989-91cb-75a22a904f6d",
+          "comment": "",
+          "command": "open",
+          "target": "/",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "92f16919-d1f7-44a0-9bc5-e1939e03fffe",
+          "comment": "",
+          "command": "waitForElementVisible",
+          "target": "id=login-name",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "7eac37c2-5052-432a-8602-d825b14bde89",
+          "comment": "",
+          "command": "type",
+          "target": "id=login-name",
+          "targets": [],
+          "value": "programmer"
+        },
+        {
+          "id": "ad9a2843-6d0d-4c0f-8841-03b7b8438559",
+          "comment": "",
+          "command": "type",
+          "target": "id=login-password",
+          "targets": [],
+          "value": "Programmer123!"
+        },
+        {
+          "id": "e77c6bec-ee17-4e80-a5eb-fff538de4c78",
+          "comment": "",
+          "command": "click",
+          "target": "css=#login-form button",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "74239d4f-2d73-4a62-99ee-029f6d5610e6",
+          "comment": "",
+          "command": "waitForElementVisible",
+          "target": "id=app-screen",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "b8317493-9e2b-45ac-a36a-cbf813717312",
+          "comment": "",
+          "command": "waitForElementVisible",
+          "target": "id=user-tag",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "69ae406b-af42-46e7-bfa5-be6ad39d1741",
+          "comment": "",
+          "command": "assertText",
+          "target": "id=user-tag",
+          "targets": [],
+          "value": "Програміст"
+        },
+        {
+          "id": "1de4be7b-f9ba-4c7e-8667-7618259bf782",
+          "comment": "",
+          "command": "click",
+          "target": "css=#nav [data-go=\"simulator\"]",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "5a73a400-aa81-4949-8768-a0640f92f429",
+          "comment": "",
+          "command": "waitForElementVisible",
+          "target": "css=#simulator-device option[value=\"EQ-001\"]",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "c36dba16-ba0f-436b-8035-ba167867a9b2",
+          "comment": "",
+          "command": "select",
+          "target": "id=simulator-device",
+          "targets": [],
+          "value": "value=EQ-001"
+        },
+        {
+          "id": "1a68dd9f-1332-4b16-805e-c0b7eddb3ded",
+          "comment": "",
+          "command": "waitForElementVisible",
+          "target": "css=#sim-metric option[value=\"temperature\"]",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "81a6755d-4762-49db-a94a-d06f42dec727",
+          "comment": "",
+          "command": "select",
+          "target": "id=simulator-mode",
+          "targets": [],
+          "value": "value=NORMAL"
+        },
+        {
+          "id": "1c69e38d-ec72-48cb-868c-ed0fdb6ab439",
+          "comment": "",
+          "command": "click",
+          "target": "css=#simulator-form button[type=\"submit\"]",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "1c0deef3-f5bf-433a-951d-f893af3f9291",
+          "comment": "",
+          "command": "waitForElementVisible",
+          "target": "css=#toast-zone .toast.success",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "e5090b13-b94b-42fb-aa44-ed42f09ee430",
+          "comment": "",
+          "command": "select",
+          "target": "id=simulator-mode",
+          "targets": [],
+          "value": "value=EMERGENCY"
+        },
+        {
+          "id": "bc468a9d-af78-41cb-be42-827e55bae026",
+          "comment": "",
+          "command": "select",
+          "target": "id=sim-metric",
+          "targets": [],
+          "value": "value=temperature"
+        },
+        {
+          "id": "e44b6668-3b04-4edd-aa86-2aa250f98926",
+          "comment": "",
+          "command": "select",
+          "target": "id=sim-direction",
+          "targets": [],
+          "value": "value=gt"
+        },
+        {
+          "id": "3acb3462-142f-494e-a639-c3b819ae0a61",
+          "comment": "",
+          "command": "click",
+          "target": "css=#simulator-form button[type=\"submit\"]",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "b8e0d16d-6a52-4413-85b9-8c003ab10c4b",
+          "comment": "",
+          "command": "pause",
+          "target": "1000",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "254e3bc7-053a-4798-b9ea-9cc68b548740",
+          "comment": "",
+          "command": "assertText",
+          "target": "id=simulator-result",
+          "targets": [],
+          "value": "glob:Стан: Аварія*"
+        },
+        {
+          "id": "0ecd2039-4701-4b61-99cc-1f86e8cca41d",
+          "comment": "",
+          "command": "click",
+          "target": "css=#nav [data-go=\"notifications\"]",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "efa966bd-e869-4203-a56b-7f65f2edf5a1",
+          "comment": "",
+          "command": "waitForElementVisible",
+          "target": "css=#notifications-body tr",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "2e5256e1-de24-4050-9468-19a61e807e82",
+          "comment": "",
+          "command": "click",
+          "target": "id=read-all",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "f47bd98b-07bc-44e8-a748-a3133928a7a5",
+          "comment": "",
+          "command": "waitForElementNotVisible",
+          "target": "id=unread-dot",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "39548808-2032-496f-89a3-db203f094e6d",
+          "comment": "",
+          "command": "click",
+          "target": "id=logout-btn",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "d8108fbf-cbb0-46d9-941a-f477c9f9be74",
+          "comment": "",
+          "command": "waitForElementVisible",
+          "target": "id=login-screen",
+          "targets": [],
+          "value": "10000"
+        }
+      ]
+    },
+    {
+      "id": "8554071c-e4b5-4d61-9d20-9fc973861894",
+      "name": "Інженер: підтвердження і закриття останньої активної аварії",
+      "commands": [
+        {
+          "id": "08f8e7be-0106-44d7-8c26-cc64213bb893",
+          "comment": "",
+          "command": "open",
+          "target": "/",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "9e0a9345-bcf5-4e9b-9b05-23a665ef2b2e",
+          "comment": "",
+          "command": "waitForElementVisible",
+          "target": "id=login-name",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "00a28457-7458-4e75-8879-e9df05ef2002",
+          "comment": "",
+          "command": "type",
+          "target": "id=login-name",
+          "targets": [],
+          "value": "engineer"
+        },
+        {
+          "id": "23c533df-736e-4e5e-9a3f-295f1c3552cd",
+          "comment": "",
+          "command": "type",
+          "target": "id=login-password",
+          "targets": [],
+          "value": "Engineer123!"
+        },
+        {
+          "id": "b8386aef-c813-445e-9677-df11ed308c3f",
+          "comment": "",
+          "command": "click",
+          "target": "css=#login-form button",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "fcdccbe2-882b-489c-98e6-68c7dfc8c5ce",
+          "comment": "",
+          "command": "waitForElementVisible",
+          "target": "id=app-screen",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "9933b3f9-4637-4fe1-b842-7eab618f6826",
+          "comment": "",
+          "command": "waitForElementVisible",
+          "target": "id=user-tag",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "9a8690f0-aaef-45ce-a02f-b95c4389a7cc",
+          "comment": "",
+          "command": "assertText",
+          "target": "id=user-tag",
+          "targets": [],
+          "value": "Інженер"
+        },
+        {
+          "id": "6bc70887-eeb2-4f12-aa32-f9e68adb096d",
+          "comment": "",
+          "command": "click",
+          "target": "css=#nav [data-go=\"incidents\"]",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "5ee5db2f-0227-44ea-b753-fda92832db42",
+          "comment": "",
+          "command": "waitForElementVisible",
+          "target": "id=incident-filter",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "6aa9dc19-7727-42da-8999-9cb2b6d207ad",
+          "comment": "",
+          "command": "select",
+          "target": "id=incident-filter",
+          "targets": [],
+          "value": "value=active"
+        },
+        {
+          "id": "2dbc4374-2ac2-4c8a-ac29-2177279abaa1",
+          "comment": "",
+          "command": "waitForElementVisible",
+          "target": "css=#incidents-body button",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "6d943851-f619-46b3-8f18-f61d8cf3d927",
+          "comment": "",
+          "command": "click",
+          "target": "css=#incidents-body button",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "a4b37915-811c-4aa1-afb3-2b38f202e5f1",
+          "comment": "",
+          "command": "waitForElementVisible",
+          "target": "css=[data-incident-action=\"ack\"]",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "210f744d-d482-4191-bbe1-5ffb8c85626f",
+          "comment": "",
+          "command": "click",
+          "target": "css=[data-incident-action=\"ack\"]",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "cbc822b6-a8bf-452a-ba54-d06746dddb4b",
+          "comment": "",
+          "command": "waitForElementVisible",
+          "target": "css=[data-incident-action=\"close\"]",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "3488389b-93a2-413f-a81e-170f86f936ac",
+          "comment": "",
+          "command": "type",
+          "target": "id=event-comment",
+          "targets": [],
+          "value": "Причину усунено, обладнання перевірено."
+        },
+        {
+          "id": "dbf1ffd1-8056-427c-b935-8c679fd8189c",
+          "comment": "",
+          "command": "click",
+          "target": "css=[data-incident-action=\"close\"]",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "77db581b-a1aa-4954-8186-d39d56f08449",
+          "comment": "",
+          "command": "waitForElementNotVisible",
+          "target": "id=incident-actions",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "c8780d4b-d85f-40b5-8289-65ce25df4e4f",
+          "comment": "",
+          "command": "click",
+          "target": "id=event-dialog-close",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "b69d9370-437c-401d-aca0-d8f19cbd5a50",
+          "comment": "",
+          "command": "click",
+          "target": "css=#nav [data-go=\"events\"]",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "4e1d0acd-ae67-4a8b-92c4-ba86f42c6a79",
+          "comment": "",
+          "command": "waitForElementVisible",
+          "target": "css=#events-body button",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "9211d86c-e38b-4838-871c-81d317af12ea",
+          "comment": "",
+          "command": "click",
+          "target": "css=#events-body button",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "f73ab6d7-cf67-471d-a387-39abd340e08d",
+          "comment": "",
+          "command": "waitForElementVisible",
+          "target": "id=event-dialog",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "311a9b20-be7f-44d2-98a6-498efa2c4110",
+          "comment": "",
+          "command": "assertElementNotPresent",
+          "target": "css=#incident-actions:not(.hidden)",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "367c503b-c22a-4938-b8cc-5a1dc471c384",
+          "comment": "",
+          "command": "click",
+          "target": "id=event-dialog-close",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "39072996-b178-48e3-9e81-344d75c5692c",
+          "comment": "",
+          "command": "click",
+          "target": "id=logout-btn",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "337dd8fb-b1a6-4a46-9d30-6a7a7af9063a",
+          "comment": "",
+          "command": "waitForElementVisible",
+          "target": "id=login-screen",
+          "targets": [],
+          "value": "10000"
+        }
+      ]
+    },
+    {
+      "id": "4c9114e3-152f-4b4e-8444-61ceb44c8329",
+      "name": "Адміністратор: керування користувачами",
+      "commands": [
+        {
+          "id": "d56b4d65-72e7-4486-8ae1-d00dcd9217a3",
+          "comment": "",
+          "command": "open",
+          "target": "/",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "c71f3e1e-93f9-4d62-bc94-46d03f41a4cc",
+          "comment": "",
+          "command": "waitForElementVisible",
+          "target": "id=login-name",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "5d409469-c826-4e87-9e2f-beda1e1c4a20",
+          "comment": "",
+          "command": "type",
+          "target": "id=login-name",
+          "targets": [],
+          "value": "admin"
+        },
+        {
+          "id": "c270f921-a227-468e-b7d1-b9753ca27756",
+          "comment": "",
+          "command": "type",
+          "target": "id=login-password",
+          "targets": [],
+          "value": "Admin123!"
+        },
+        {
+          "id": "0b285b0d-92cc-47c7-9d41-4816ba9bd0e3",
+          "comment": "",
+          "command": "click",
+          "target": "css=#login-form button",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "e400f243-7826-4b09-89c1-6bd0214c8aca",
+          "comment": "",
+          "command": "waitForElementVisible",
+          "target": "id=app-screen",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "7576f99e-d9d9-40d7-b935-28dcde8c8bf2",
+          "comment": "",
+          "command": "waitForElementVisible",
+          "target": "id=user-tag",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "3ba39d64-dc9d-4c3c-9d7b-763c4940b19e",
+          "comment": "",
+          "command": "assertText",
+          "target": "id=user-tag",
+          "targets": [],
+          "value": "Адміністратор"
+        },
+        {
+          "id": "88a5fe45-3389-435e-9204-44c3d1043c02",
+          "comment": "",
+          "command": "click",
+          "target": "css=#nav [data-go=\"users\"]",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "6fdda544-778b-45d3-b91d-9c9f03b96dea",
+          "comment": "",
+          "command": "waitForElementVisible",
+          "target": "css=#users-body tr",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "26a39e1e-24e6-477c-946a-11e1ca86a37c",
+          "comment": "",
+          "command": "waitForElementVisible",
+          "target": "id=new-email",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "c5b3ddfa-a03a-4298-87aa-ac75548bde04",
+          "comment": "",
+          "command": "assertElementNotPresent",
+          "target": "css=#nav [data-go=\"rules\"]:not(.hidden)",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "41c1de58-f6f5-4603-8ea2-a41d58c049e8",
+          "comment": "",
+          "command": "assertElementNotPresent",
+          "target": "css=#nav [data-go=\"simulator\"]:not(.hidden)",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "8f54c64e-1b46-41e0-a166-a24bdc915175",
+          "comment": "",
+          "command": "click",
+          "target": "id=theme-btn",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "1b27482e-9854-4fde-9c2e-f54dfcdb2a0b",
+          "comment": "",
+          "command": "pause",
+          "target": "250",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "2aa06b74-4a56-46ce-9bcc-f31e05e5a6eb",
+          "comment": "",
+          "command": "click",
+          "target": "id=logout-btn",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "13824168-4576-4fd4-9e72-382d82f70218",
+          "comment": "",
+          "command": "waitForElementVisible",
+          "target": "id=login-screen",
+          "targets": [],
+          "value": "10000"
+        }
+      ]
+    }
+  ],
+  "suites": [
+    {
+      "id": "4a6aaa68-1fc5-4466-b934-23d694d6fed6",
+      "name": "Основні сценарії (виконувати послідовно)",
+      "persistSession": false,
+      "parallel": false,
+      "timeout": 300,
+      "tests": [
+        "ccee172f-83f6-4392-ae84-1e0d52a107df",
+        "31b5a771-14b8-407d-8cf4-64c1c62fc769",
+        "d7151984-2708-4289-b7a0-4b89738b6300",
+        "8554071c-e4b5-4d61-9d20-9fc973861894",
+        "4c9114e3-152f-4b4e-8444-61ceb44c8329"
+      ]
+    }
+  ],
+  "urls": [
+    "http://127.0.0.1:3000/"
+  ],
+  "plugins": []
+}

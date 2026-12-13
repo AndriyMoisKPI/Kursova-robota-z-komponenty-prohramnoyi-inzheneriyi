@@ -1,0 +1,269 @@
+
+> enerhospektr@1.2.1 test
+> node --test tests/*.test.js
+
+TAP version 13
+# Subtest: temperature: 74.99 → NORMAL
+ok 1 - temperature: 74.99 → NORMAL
+  ---
+  duration_ms: 0.903298
+  type: 'test'
+  ...
+# Subtest: temperature: 75 → WARNING
+ok 2 - temperature: 75 → WARNING
+  ---
+  duration_ms: 0.174537
+  type: 'test'
+  ...
+# Subtest: temperature: 89.99 → WARNING
+ok 3 - temperature: 89.99 → WARNING
+  ---
+  duration_ms: 0.112265
+  type: 'test'
+  ...
+# Subtest: temperature: 90 → EMERGENCY
+ok 4 - temperature: 90 → EMERGENCY
+  ---
+  duration_ms: 0.084164
+  type: 'test'
+  ...
+# Subtest: temperature: 91 → EMERGENCY
+ok 5 - temperature: 91 → EMERGENCY
+  ---
+  duration_ms: 0.108149
+  type: 'test'
+  ...
+# Subtest: vibration: 4.49 → NORMAL
+ok 6 - vibration: 4.49 → NORMAL
+  ---
+  duration_ms: 0.150451
+  type: 'test'
+  ...
+# Subtest: vibration: 4.5 → WARNING
+ok 7 - vibration: 4.5 → WARNING
+  ---
+  duration_ms: 0.091184
+  type: 'test'
+  ...
+# Subtest: vibration: 6.99 → WARNING
+ok 8 - vibration: 6.99 → WARNING
+  ---
+  duration_ms: 0.064656
+  type: 'test'
+  ...
+# Subtest: vibration: 7 → EMERGENCY
+ok 9 - vibration: 7 → EMERGENCY
+  ---
+  duration_ms: 0.254755
+  type: 'test'
+  ...
+# Subtest: voltage: 210.01 → NORMAL
+ok 10 - voltage: 210.01 → NORMAL
+  ---
+  duration_ms: 0.263658
+  type: 'test'
+  ...
+# Subtest: voltage: 210 → WARNING
+ok 11 - voltage: 210 → WARNING
+  ---
+  duration_ms: 0.121269
+  type: 'test'
+  ...
+# Subtest: voltage: 195.01 → WARNING
+ok 12 - voltage: 195.01 → WARNING
+  ---
+  duration_ms: 0.12937
+  type: 'test'
+  ...
+# Subtest: voltage: 195 → EMERGENCY
+ok 13 - voltage: 195 → EMERGENCY
+  ---
+  duration_ms: 0.059447
+  type: 'test'
+  ...
+# Subtest: voltage: 190 → EMERGENCY
+ok 14 - voltage: 190 → EMERGENCY
+  ---
+  duration_ms: 0.04066
+  type: 'test'
+  ...
+# Subtest: Найвищий рівень має пріоритет
+ok 15 - Найвищий рівень має пріоритет
+  ---
+  duration_ms: 0.068331
+  type: 'test'
+  ...
+# Subtest: Відсутність правил
+ok 16 - Відсутність правил
+  ---
+  duration_ms: 0.533044
+  type: 'test'
+  ...
+# Subtest: Паспортні дати відображаються без зміщення часового поясу
+ok 17 - Паспортні дати відображаються без зміщення часового поясу
+  ---
+  duration_ms: 1.012439
+  type: 'test'
+  ...
+# Subtest: Дата і час події відображаються за київським часом
+ok 18 - Дата і час події відображаються за київським часом
+  ---
+  duration_ms: 0.238521
+  type: 'test'
+  ...
+# Subtest: Введена дата перетворюється на ISO для API
+ok 19 - Введена дата перетворюється на ISO для API
+  ---
+  duration_ms: 0.436932
+  type: 'test'
+  ...
+# Subtest: Помилкові календарні дати не приймаються
+ok 20 - Помилкові календарні дати не приймаються
+  ---
+  duration_ms: 0.397294
+  type: 'test'
+  ...
+# Subtest: Сервер формує відомі коди параметрів за назвою
+ok 21 - Сервер формує відомі коди параметрів за назвою
+  ---
+  duration_ms: 0.381521
+  type: 'test'
+  ...
+# Subtest: Автоматичні коди довільних параметрів коректні й унікальні
+ok 22 - Автоматичні коди довільних параметрів коректні й унікальні
+  ---
+  duration_ms: 1.4417
+  type: 'test'
+  ...
+# (node:3343) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: Система моніторингу: API, ролі, правила, події, звіти
+    # Subtest: Без авторизації захищений API не доступний
+    ok 1 - Без авторизації захищений API не доступний
+      ---
+      duration_ms: 29.571299
+      type: 'test'
+      ...
+    # Subtest: П’ять ролей можуть увійти
+    ok 2 - П’ять ролей можуть увійти
+      ---
+      duration_ms: 230.603606
+      type: 'test'
+      ...
+    # Subtest: Оператор може створити та змінити правило; адміністратор та аналітик не можуть
+    ok 3 - Оператор може створити та змінити правило; адміністратор та аналітик не можуть
+      ---
+      duration_ms: 19.365664
+      type: 'test'
+      ...
+    # Subtest: Повнота телеметрії: відхилення некоректних повідомлень
+    ok 4 - Повнота телеметрії: відхилення некоректних повідомлень
+      ---
+      duration_ms: 5.3802
+      type: 'test'
+      ...
+    # Subtest: Пороги станів та генерація подій при зміні стану
+    ok 5 - Пороги станів та генерація подій при зміні стану
+      ---
+      duration_ms: 29.465143
+      type: 'test'
+      ...
+    # Subtest: Напруга нижча порога викликає аварію
+    ok 6 - Напруга нижча порога викликає аварію
+      ---
+      duration_ms: 3.95839
+      type: 'test'
+      ...
+    # Subtest: Сповіщення для кожного користувача, Email вимкнено за замовчуванням
+    ok 7 - Сповіщення для кожного користувача, Email вимкнено за замовчуванням
+      ---
+      duration_ms: 8.418978
+      type: 'test'
+      ...
+    # Subtest: Аналітика та CSV-звіт, контроль доступу до аудиту
+    ok 8 - Аналітика та CSV-звіт, контроль доступу до аудиту
+      ---
+      duration_ms: 20.952717
+      type: 'test'
+      ...
+    # Subtest: Керування обліковими записами та заборона зниження власної ролі
+    ok 9 - Керування обліковими записами та заборона зниження власної ролі
+      ---
+      duration_ms: 49.907961
+      type: 'test'
+      ...
+    # Subtest: Модель класифікації працює з вимірюваннями без запису до БД
+    ok 10 - Модель класифікації працює з вимірюваннями без запису до БД
+      ---
+      duration_ms: 0.499535
+      type: 'test'
+      ...
+    # Subtest: BUG-001: паралельне повторне закриття не перезаписує користувача
+    ok 11 - BUG-001: паралельне повторне закриття не перезаписує користувача
+      ---
+      duration_ms: 18.925607
+      type: 'test'
+      ...
+    # Subtest: BUG-002: некоректна пагінація
+    ok 12 - BUG-002: некоректна пагінація
+      ---
+      duration_ms: 10.790896
+      type: 'test'
+      ...
+    # Subtest: BUG-003: некоректні дати
+    ok 13 - BUG-003: некоректні дати
+      ---
+      duration_ms: 6.834609
+      type: 'test'
+      ...
+    # Subtest: BUG-004: від’ємна вібрація не зберігається
+    ok 14 - BUG-004: від’ємна вібрація не зберігається
+      ---
+      duration_ms: 1.821578
+      type: 'test'
+      ...
+    # Subtest: Довільні параметри, паспорт, окремі пороги та сценарії
+    ok 15 - Довільні параметри, паспорт, окремі пороги та сценарії
+      ---
+      duration_ms: 49.989429
+      type: 'test'
+      ...
+    # Subtest: Персональні налаштування, пароль і рольова модель
+    ok 16 - Персональні налаштування, пароль і рольова модель
+      ---
+      duration_ms: 207.972759
+      type: 'test'
+      ...
+    # Subtest: BUG-005: завершена сесія не може бути повторно використана
+    ok 17 - BUG-005: завершена сесія не може бути повторно використана
+      ---
+      duration_ms: 5.689549
+      type: 'test'
+      ...
+    # Subtest: Паралельні показники одного об’єкта створюють одну подію
+    ok 18 - Паралельні показники одного об’єкта створюють одну подію
+      ---
+      duration_ms: 25.619918
+      type: 'test'
+      ...
+    # Subtest: Зміна стану фіксується в аудиті
+    ok 19 - Зміна стану фіксується в аудиті
+      ---
+      duration_ms: 1.430534
+      type: 'test'
+      ...
+    1..19
+ok 23 - Система моніторингу: API, ролі, правила, події, звіти
+  ---
+  duration_ms: 905.345568
+  type: 'test'
+  ...
+1..23
+# tests 42
+# suites 0
+# pass 42
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1057.417266

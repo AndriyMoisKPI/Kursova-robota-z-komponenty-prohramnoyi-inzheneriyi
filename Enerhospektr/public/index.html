@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="uk" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Система моніторингу аварійних станів енергетичного обладнання">
+  <title>Енергоспектр | Моніторинг обладнання</title>
+  <link rel="stylesheet" href="/css/styles.css">
+  <script src="/js/dates.js" defer></script>
+  <script src="/js/app.js" defer></script>
+</head>
+<body>
+  <header class="topbar" id="topbar">
+    <div class="container nav-content">
+      <a href="#overview" class="brand" aria-label="Енергоспектр, головна">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 64 64" width="42" height="42" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 43c0-6-9-9-9-21a19 19 0 0 1 38 0c0 12-9 15-9 21M24 46h16M25 52h14M29 58h6M32 31v12M24 24l8 7 8-7"/></svg>
+        </span>
+        <span class="brand-name">Енергоспектр</span>
+      </a>
+      <div class="header-controls hidden" id="header-controls">
+        <span class="connection" id="connection"><span class="signal"></span> З’єднання</span>
+        <button class="icon-btn" id="theme-btn" type="button" title="Змінити тему" aria-label="Змінити тему">◐</button>
+        <span class="user-tag" id="user-tag"></span>
+        <button class="btn btn-outline-light small" id="logout-btn" type="button">Вийти</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="login-screen" class="login-layout">
+    <div class="container auth-grid">
+      <div class="auth-intro">
+        <div class="eyebrow light">Енергоспектр</div>
+        <h1>Моніторинг аварійних станів енергетичного обладнання</h1>
+        <p>Контроль параметрів обладнання. Виявлення небезпечних відхилень, сповіщення, журналювання та аналітика в єдиній системі.</p>
+        <div class="auth-features"><span>● Телеметрія</span><span>● Події</span><span>● Звіти</span></div>
+      </div>
+      <section class="card login-card" aria-labelledby="login-title">
+        <h2 id="login-title">Вхід до системи</h2>
+        <p class="muted">Вкажіть облікові дані користувача.</p>
+        <form id="login-form">
+          <label for="login-name">Логін</label>
+          <input id="login-name" required autocomplete="username" placeholder="Ваш логін">
+          <label for="login-password">Пароль</label>
+          <input id="login-password" type="password" required autocomplete="current-password" placeholder="Ваш пароль">
+          <button class="btn btn-primary full" type="submit">Увійти</button>
+        </form>
+        <p id="login-error" class="error-text" role="alert"></p>
+        
+      </section>
+    </div>
+  </main>
+
+  <div id="app-screen" class="hidden app-screen">
+    <nav class="subnav" aria-label="Основна навігація">
+      <div class="container subnav-scroll" id="nav">
+        <button type="button" data-go="overview" class="nav-pill active">Головна</button>
+        <button type="button" data-go="equipment" class="nav-pill">Обладнання</button>
+        <button type="button" data-go="events" class="nav-pill">Журнал подій</button>
+        <button type="button" data-go="incidents" class="nav-pill incident-only">Ліквідація аварій</button><button type="button" data-go="rules" class="nav-pill operator-only">Параметри</button><button type="button" data-go="add-equipment" class="nav-pill operator-only">Додавання обладнання</button>
+        <button type="button" data-go="notifications" class="nav-pill">Сповіщення <span class="unread-dot hidden" id="unread-dot" aria-label="Нові сповіщення"></span></button>
+        <button type="button" data-go="analytics" class="nav-pill">Аналітика та звіти</button>
+        
+        <button type="button" data-go="users" class="nav-pill admin-only">Адмінпанель</button>
+        <button type="button" data-go="simulator" class="nav-pill programmer-only">Симулятор</button><button type="button" data-go="settings" class="nav-pill">Налаштування</button>
+      </div>
+    </nav>
+    <div class="container page-container">
+      <section id="view-overview" class="view active" aria-labelledby="overview-title">
+        <div class="page-heading"><div><div class="eyebrow">Головна панель</div><h1 id="overview-title">Стан енергетичного обладнання</h1><p>Енергоспектр забезпечує безперервний контроль параметрів енергетичного обладнання, виявлення відхилень, опрацювання аварій та аналіз історії подій.</p></div><div class="heading-actions"><span class="last-updated" id="last-updated"></span><button class="btn btn-primary" data-go="equipment">Переглянути обладнання</button></div></div>
+        <div class="kpi-grid">
+          <article class="kpi-card"><span class="kpi-label">Усього обладнання</span><div class="kpi-body"><strong id="kpi-total">–</strong><span class="kpi-icon navy">▣</span></div><small>Підключені одиниці</small></article>
+          <article class="kpi-card"><span class="kpi-label">У нормі</span><div class="kpi-body"><strong id="kpi-normal">–</strong><span class="kpi-icon green">✓</span></div><small>Без відхилень</small></article>
+          <article class="kpi-card"><span class="kpi-label">Попередження</span><div class="kpi-body"><strong id="kpi-warning">–</strong><span class="kpi-icon yellow">!</span></div><small>Потребують уваги</small></article>
+          <article class="kpi-card"><span class="kpi-label">Аварійний стан</span><div class="kpi-body"><strong id="kpi-emergency">–</strong><span class="kpi-icon red">!</span></div><small id="kpi-open">Активні події</small></article>
+        </div>
+        <div class="two-col overview-cols">
+          <section class="card panel"><div class="panel-heading"><div><h2>Телеметрія обладнання</h2><p>Динаміка зміни показників</p></div><select id="overview-device" class="compact" aria-label="Обладнання для графіка"></select></div>
+            
+            <div class="chart-box" id="overview-chart"><div class="empty">Завантаження графіка…</div></div>
+          </section>
+          <section class="card panel"><div class="panel-heading"><div><h2>Останні події</h2><p>Оновлення в реальному часі</p></div><button class="text-link" data-go="events">Увесь журнал</button></div><div id="recent-events" class="event-feed"></div></section>
+        </div>
+        <section class="card panel"><div class="panel-heading"><div><h2>Обладнання під контролем</h2><p>Поточний стан основних об'єктів</p></div><button class="text-link" data-go="equipment">Показати все</button></div><div class="equipment-grid" id="overview-equipment"></div></section>
+      </section>
+
+      <section id="view-equipment" class="view" aria-labelledby="equipment-title">
+        <div class="page-heading"><div><div class="eyebrow">Моніторинг</div><h1 id="equipment-title">Обладнання</h1><p>Поточні значення датчиків та історія телеметрії.</p></div><div class="heading-actions"><button class="btn btn-secondary" id="equipment-reload">Оновити дані</button></div></div>
+        <section class="card panel"><div class="toolbar"><input id="equipment-query" placeholder="Пошук за назвою, типом або розташуванням" aria-label="Пошук обладнання"><select id="equipment-state"><option value="">Усі стани</option><option value="NORMAL">Норма</option><option value="WARNING">Попередження</option><option value="EMERGENCY">Аварія</option></select></div>
+          <div class="table-scroll"><table><thead><tr><th>Код</th><th>Назва</th><th>Тип</th><th>Розташування</th><th>Стан</th><th>Зміна стану</th><th></th></tr></thead><tbody id="equipment-body"></tbody></table></div>
+        </section>
+        <section class="card panel equipment-detail hidden" id="equipment-detail"><div class="panel-heading"><div><h2 id="detail-name">Деталі обладнання</h2><p id="detail-location"></p></div><div class="heading-actions"><button class="btn btn-secondary small" id="detail-info-tab">Інформація</button><button class="btn btn-secondary small hidden" id="detail-edit">Редагувати паспорт</button><button class="btn btn-secondary small" id="detail-telemetry-tab">Телеметрія</button><button class="btn btn-secondary small" id="detail-close">Закрити</button></div></div>
+          <div id="device-passport" class="passport-grid"></div><div id="device-telemetry" class="hidden"><div class="detail-metrics" id="detail-metrics"></div>
+          
+          <div class="chart-box" id="detail-chart"></div></div>
+        </section>
+      </section>
+
+      <section id="view-events" class="view" aria-labelledby="events-title">
+        <div class="page-heading"><div><div class="eyebrow">Журналювання</div><h1 id="events-title">Журнал подій</h1><p>Зміни станів обладнання та реагування оператора.</p></div><button class="btn btn-secondary" id="events-csv">Експорт CSV</button></div>
+        <section class="card panel"><div class="toolbar filters"><input id="events-query" placeholder="Пошук подій" aria-label="Пошук подій"><select id="events-type"><option value="">Усі рівні</option><option value="NORMAL">Норма</option><option value="WARNING">Попередження</option><option value="EMERGENCY">Аварія</option></select><select id="events-device"><option value="">Усе обладнання</option></select><input type="text" data-date placeholder="дд.мм.рррр" maxlength="10" inputmode="numeric" pattern="[0-9]{2}\.[0-9]{2}\.[0-9]{4}" id="events-from" aria-label="Дата від"><input type="text" data-date placeholder="дд.мм.рррр" maxlength="10" inputmode="numeric" pattern="[0-9]{2}\.[0-9]{2}\.[0-9]{4}" id="events-to" aria-label="Дата до"><button class="btn btn-primary" id="events-filter">Пошук</button></div>
+          <div class="table-scroll"><table><thead><tr><th>Дата й час</th><th>Обладнання</th><th>Рівень</th><th>Опис</th><th>Обробка</th><th>Дії</th></tr></thead><tbody id="events-body"></tbody></table></div>
+          <div class="table-foot"><span id="events-total">Події: 0</span><div class="pager"><button class="btn btn-secondary small" id="events-prev">Назад</button><span id="events-page">1</span><button class="btn btn-secondary small" id="events-next">Далі</button></div></div>
+        </section>
+      </section>
+
+      <section id="view-incidents" class="view incident-only"><div class="page-heading"><div><h1>Ліквідація аварій</h1><p>Підтвердження, коментарі та закриття аварій.</p></div></div><section class="card panel"><div class="toolbar"><select id="incident-filter"><option value="">Усі аварії</option><option value="active">Активні</option><option value="acknowledged">Підтверджені</option><option value="closed">Закриті</option></select><button class="btn btn-secondary" id="incident-reload">Оновити</button></div><div class="table-scroll"><table><thead><tr><th>Час</th><th>Обладнання</th><th>Опис</th><th>Стан</th><th>Дії</th></tr></thead><tbody id="incidents-body"></tbody></table></div><div class="table-foot"><span id="incidents-total"></span><div class="pager"><button class="btn btn-secondary small" id="incidents-prev">Назад</button><button class="btn btn-secondary small" id="incidents-next">Далі</button></div></div></section></section>
+      <section id="view-rules" class="view operator-only"><div class="page-heading"><div><h1>Параметри</h1><p>Індивідуальні пороги попереджень та аварій.</p></div></div><section class="card panel"><form id="rule-form" class="form-grid"><label>Інвентарний номер<select id="rule-device" required></select></label><label>Параметр<select id="rule-metric" required></select></label><label>Напрямок порога<select id="rule-compare"><option value="gt">Верхня межа (≥)</option><option value="lt">Нижня межа (≤)</option></select></label><label>Попередження<input id="rule-warning" type="number" step="any" required></label><label>Аварія<input id="rule-emergency" type="number" step="any" required></label><label class="field-toggle"><input id="rule-enabled" type="checkbox" checked> Поріг активний</label><div><button class="btn btn-primary" type="submit">Зберегти параметри</button></div></form><p id="rule-range" class="muted"></p><div id="rule-list"></div></section></section>
+      <section id="view-add-equipment" class="view operator-only"><div class="page-heading"><div><h1 id="equipment-form-title">Додавання обладнання</h1><p>Паспортні дані та перелік вимірюваних параметрів.</p></div></div><section class="card panel"><form id="equipment-form"><div class="form-grid" id="passport-fields"><label>Інвентарний номер<input name="id" type="text" required></label><label>Назва<input name="name" type="text" required></label><label>Тип<input name="type" type="text" required></label><label>Заводський номер<input name="serial_number" type="text" required></label><label>Місце встановлення<input name="location" type="text" required></label><label>Дата виготовлення<input name="manufactured_on" type="text" data-date placeholder="дд.мм.рррр" maxlength="10" inputmode="numeric" pattern="[0-9]{2}\.[0-9]{2}\.[0-9]{4}" required></label><label>Дата встановлення<input name="installed_on" type="text" data-date placeholder="дд.мм.рррр" maxlength="10" inputmode="numeric" pattern="[0-9]{2}\.[0-9]{2}\.[0-9]{4}" required></label><label>Дата введення в експлуатацію<input name="commissioned_on" type="text" data-date placeholder="дд.мм.рррр" maxlength="10" inputmode="numeric" pattern="[0-9]{2}\.[0-9]{2}\.[0-9]{4}" required></label><label>Планове завершення експлуатації<input name="retirement_on" type="text" data-date placeholder="дд.мм.рррр" maxlength="10" inputmode="numeric" pattern="[0-9]{2}\.[0-9]{2}\.[0-9]{4}" required></label></div><div id="parameter-editor"><h2>Параметри обладнання</h2><p class="muted">Діапазон визначає допустимі фізичні показники, пороги налаштовуються окремо.</p><div id="parameter-rows"></div><div class="heading-actions"><button class="btn btn-secondary" type="button" id="parameter-add">+ Параметр</button></div></div><div class="heading-actions"><button class="btn btn-primary" type="submit" id="equipment-save">Зареєструвати обладнання</button><button type="button" class="btn btn-secondary hidden" id="equipment-edit-cancel">Скасувати</button></div></form></section></section>
+      <section id="view-notifications" class="view"><div class="page-heading"><div><h1>Сповіщення</h1><p>Повідомлення про зміни стану обладнання.</p></div><button id="read-all" class="btn btn-secondary">Позначити всі прочитаними</button></div><section class="card panel"><div class="table-scroll"><table><thead><tr><th>Час</th><th>Обладнання</th><th>Рівень</th><th>Повідомлення</th><th>Стан</th><th>Дії</th></tr></thead><tbody id="notifications-body"></tbody></table></div></section></section>
+      <section id="view-analytics" class="view" aria-labelledby="analytics-title"><div class="page-heading"><div><div class="eyebrow">Статистика</div><h1 id="analytics-title">Аналітика та звіти</h1><p>Аналіз аварій і попереджень за обраний період.</p></div></div>
+        <section class="card panel"><div class="toolbar report-filter"><label>Від <input type="text" data-date placeholder="дд.мм.рррр" maxlength="10" inputmode="numeric" pattern="[0-9]{2}\.[0-9]{2}\.[0-9]{4}" id="report-from"></label><label>До <input type="text" data-date placeholder="дд.мм.рррр" maxlength="10" inputmode="numeric" pattern="[0-9]{2}\.[0-9]{2}\.[0-9]{4}" id="report-to"></label><button class="btn btn-primary" id="report-refresh">Сформувати</button><button class="btn btn-secondary" id="report-csv">Завантажити CSV</button><button class="btn btn-secondary" id="report-pdf">PDF / Друк</button></div></section>
+        <div class="report-kpis"><article class="card mini-stat"><span>Усього подій</span><strong id="report-total">–</strong></article><article class="card mini-stat"><span>Аварій</span><strong id="report-emergency">–</strong></article><article class="card mini-stat"><span>Попереджень</span><strong id="report-warning">–</strong></article><article class="card mini-stat"><span>Нормалізацій</span><strong id="report-normal">–</strong></article></div>
+        <div class="two-col"><section class="card panel"><h2>Структура подій</h2><div id="report-donut" class="donut-panel"></div></section><section class="card panel"><h2>Обладнання за кількістю подій</h2><div id="report-bars" class="bars"></div></section></div>
+        <section class="card panel"><div class="panel-heading"><div><h2>Динаміка подій за днями</h2><p>Загальна кількість і частка аварійних подій</p></div><div class="chart-legend"><span><i class="legend-dot blue"></i>Усі події</span><span><i class="legend-dot" style="background:var(--red)"></i>Аварії</span></div></div><div id="report-daily"></div></section>
+      </section>
+
+      <section id="view-users" class="view admin-only" aria-labelledby="users-title"><div class="page-heading"><div><div class="eyebrow">Адміністрування</div><h1 id="users-title">Користувачі та ролі</h1><p>Керування доступом користувачів.</p></div></div><div class="two-col user-layout"><section class="card panel"><h2>Облікові записи</h2><div class="table-scroll"><table><thead><tr><th>Логін</th><th>Пошта</th><th>Роль</th><th>Доступ</th><th></th></tr></thead><tbody id="users-body"></tbody></table></div></section><section class="card panel"><h2>Створити користувача</h2><form id="user-form" class="stack-form"><label>Логін <input id="new-username" required minlength="3" maxlength="32" placeholder="newuser"></label><label>Електронна пошта <input id="new-email" type="email" required></label><label>Пароль <input id="new-password" required minlength="8" type="password" placeholder="Мінімум 8 символів"></label><label>Роль <select id="new-role"><option value="OPERATOR">Оператор</option><option value="ANALYST">Аналітик</option><option value="ADMINISTRATOR">Адміністратор</option><option value="ENGINEER">Інженер</option><option value="PROGRAMMER">Програміст</option></select></label><button class="btn btn-primary" type="submit">Створити користувача</button></form></section></div><section class="card panel"><div class="panel-heading"><h2>Журнал аудиту</h2><button class="btn btn-secondary" id="audit-reload">Оновити</button></div><div class="table-scroll"><table><thead><tr><th>Дата й час</th><th>Користувач</th><th>Дія</th><th>Об’єкт</th><th>Деталі</th></tr></thead><tbody id="audit-body"></tbody></table></div></section></section>
+      <section id="view-simulator" class="view programmer-only"><div class="page-heading"><div><h1>Симулятор</h1><p>Генерація показників і сценарії відхилень.</p></div></div><div class="note">Симулятор генерує віртуальну телеметрію та не керує фізичним обладнанням.</div><div class="two-col"><section class="card panel"><h2>Автоматична генерація</h2><form id="auto-form" class="stack-form"><label>Обладнання<select id="auto-device"></select></label><label>Інтервал, мс<input id="sim-interval" type="number" min="1000" max="60000" value="5000" required></label><label>Швидкість<select id="sim-speed"><option>0.5</option><option selected>1</option><option>2</option><option>5</option><option>10</option></select></label><label>Випадковість, %<input id="sim-random" type="number" min="0" max="30" value="10" required></label><label>Попередження, % за цикл<input id="sim-warning" type="number" min="0" max="50" value="3" required></label><label>Аварія, % за цикл<input id="sim-emergency" type="number" min="0" max="50" value="1" required></label><div class="sim-toggle"><span id="demo-status">Зупинено</span><button class="btn btn-primary" type="submit" id="demo-toggle">Запустити / застосувати</button><button class="btn btn-secondary" type="button" id="demo-stop">Зупинити</button></div></form></section><section class="card panel"><h2>Сценарії та ручний режим</h2><form id="simulator-form" class="stack-form"><label>Обладнання<select id="simulator-device"></select></label><label>Режим<select id="simulator-mode"><option value="NORMAL">Відновлення норми</option><option value="WARNING">Попередження</option><option value="EMERGENCY">Аварія</option><option value="MANUAL">Ручне значення</option></select></label><label>Параметр<select id="sim-metric"></select></label><label>Напрямок<select id="sim-direction"><option value="">Будь-який активний поріг</option><option value="gt">Перевищення</option><option value="lt">Зниження</option></select></label><label>Ручне значення<input id="sim-value" type="number" step="any"></label><label class="field-toggle"><input type="checkbox" id="sim-hold"> Утримувати відхилення в наступних циклах</label><button class="btn btn-primary" type="submit">Надіслати телеметрію</button></form><div class="panel-heading"><p class="muted" id="forced-count">Утримуваних сценаріїв: 0</p><button class="btn btn-secondary small" id="sim-reset" type="button">Скинути сценарії</button></div><p id="simulator-result" class="muted"></p></section></div></section>
+      <section id="view-settings" class="view"><div class="page-heading"><div><h1>Налаштування</h1><p>Обліковий запис та сповіщення.</p></div></div><div class="two-col"><section class="card panel"><h2>Електронна пошта</h2><form id="settings-form" class="stack-form"><label>Адреса<input id="settings-email" type="email" required></label><label class="field-toggle"><input id="settings-email-enabled" type="checkbox"> Отримувати повідомлення про аварії електронною поштою</label><button class="btn btn-primary" type="submit">Зберегти</button></form></section><section class="card panel"><h2>Зміна пароля</h2><form id="password-form" class="stack-form"><label>Поточний пароль<input id="current-password" type="password" required autocomplete="current-password"></label><label>Новий пароль<input id="next-password" type="password" required minlength="8" autocomplete="new-password"></label><label>Повторіть пароль<input id="repeat-password" type="password" required minlength="8" autocomplete="new-password"></label><button class="btn btn-primary" type="submit">Змінити пароль</button></form></section></div></section>
+    </div>
+  </div>
+  <footer class="footer"><div class="container">© 2026 ENERHOSPEKTR</div></footer>
+  <dialog id="event-dialog" class="card event-dialog"><div class="panel-heading"><h2>Деталі події</h2><button id="event-dialog-close" class="btn btn-secondary small">Закрити вікно</button></div><div id="event-detail"></div><div id="incident-actions" class="hidden"><label>Коментар<textarea id="event-comment" maxlength="2000" rows="4" placeholder="Опишіть виконані дії"></textarea></label><div class="heading-actions" id="event-buttons"></div></div></dialog><div class="toast-zone" id="toast-zone" aria-live="polite"></div>
+</body>
+</html>
